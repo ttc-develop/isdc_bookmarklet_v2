@@ -7,7 +7,7 @@ var __isMobile=(function(){try{var ua=navigator.userAgent||'';if(/iPhone|iPad|iP
 if(__isMobile){
 var mhtml;
 try{mhtml=decodeUtf8B64(b64);}catch(e){alert('디코딩 실패: '+e.message);return;}
-try{setTimeout(function(){try{document.open();document.write(mhtml);document.close();try{window.scrollTo(0,0);}catch(e2){}}catch(e3){alert('렌더링 실패: '+e3.message);}},30);}catch(e){alert('렌더링 실패: '+e.message);}
+try{setTimeout(function(){try{document.open();document.write(mhtml);document.close();try{window.scrollTo(0,0);}catch(e2){}try{var vp=document.querySelector('meta[name="viewport"]');if(vp){var c=vp.getAttribute('content');vp.setAttribute('content',c+',shrink-to-fit=no');void document.documentElement.offsetWidth;vp.setAttribute('content',c);}}catch(e4){}}catch(e3){alert('렌더링 실패: '+e3.message);}},30);}catch(e){alert('렌더링 실패: '+e.message);}
 return;
 }
 var w=null;
